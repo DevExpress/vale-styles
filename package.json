@@ -35,6 +35,9 @@
     "@devexpress/vale-style-package-publisher": "1.0.2",
     "@vvago/vale": "3.25.1"
   },
+  "overrides": {
+    "tar": "^8.0.2"
+  },
   "allowScripts": {
     "@vvago/vale": true
   },
