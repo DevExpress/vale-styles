@@ -1,0 +1,7 @@
+extends: existence
+message: "Use 'DevExpress Reports' as the product name and a singular verb (for example, 'DevExpress Reports fully supports'). Use lowercase 'reporting' only as an adjective. Review '%s'."
+level: warning
+ignorecase: false
+tokens:
+  - 'DevExpress\s+Reporting'
+  - 'DevExpress\s+Reports\s+(?:(?:\w+ly|also|only)\s+)*(?:are|were|have|do|support|include|provide|offer|allow|enable|contain|require|contain)'

@@ -1,0 +1,7 @@
+extends: existence
+message: "If the subject is a product, rewrite '%s' without anthropomorphism.'"
+level: warning
+ignorecase: true
+tokens:
+  - 'receiv(?:e[sd]?|ing)\s+security(?:-related)?\s+updates?'
+  - '(?:demonstrates|shows) how (?:to|you can)'

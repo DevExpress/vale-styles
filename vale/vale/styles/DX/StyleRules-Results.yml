@@ -1,0 +1,6 @@
+extends: substitution
+message: '%s'
+level: warning
+ignorecase: true
+swap:
+  'once\s+we\s+have\s+any\s+results': "Use 'once we have additional information to share' instead of 'once we have any results'."
