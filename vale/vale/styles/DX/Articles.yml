@@ -1,6 +1,6 @@
 extends: substitution
 message: '%s'
-level: error
+level: warning
 ignorecase: true
 swap:
   the\s+[\w-]+\s+mode: "Do not use 'the' with 'mode'."
