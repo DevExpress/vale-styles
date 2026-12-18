@@ -8,8 +8,8 @@ action:
 swap:
   (?:give|gave) rise to: lead to
   (?:previous|prior) to: before
-  a (?:large)? majority of: most
-  a (?:large)? number of: many
+  a (?:large )?majority of: most
+  a (?:large )?number of: many
   a myriad of: myriad
   adversely impact: hurt
   all across: across
@@ -72,7 +72,7 @@ swap:
   in order to: to
   in spite of the fact that: although
   in spite of: despite
-  in the (?:very)? near future: soon
+  in the (?:very )?near future: soon
   in the event that: if
   in the neighborhood of: roughly
   in the vicinity of: close to
