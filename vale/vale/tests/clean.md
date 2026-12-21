@@ -16,4 +16,4 @@ The Grid supports the following data source types:
 - A remote service that returns JSON.
 - A custom store that loads data on demand.
 
-Refer to the following topic for more information: [Data Binding](data-binding.md).
+Refer to the following help topic for more information: [Data Binding](data-binding.md).
