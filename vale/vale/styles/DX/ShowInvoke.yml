@@ -1,0 +1,6 @@
+extends: existence
+message: "Avoid '%s' in text; use 'show' and 'invoke' for API names only. Consider 'display' or 'call', depending on context."
+level: warning
+ignorecase: true
+tokens:
+  - '(?<![.\w])(?:show(?:s|ed|ing|n)?|invok(?:e[sd]?|ing))(?!\s*\()'

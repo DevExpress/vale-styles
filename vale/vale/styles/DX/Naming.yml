@@ -5,3 +5,4 @@ ignorecase: true
 swap:
   C\+\+ Builder: "C++Builder"
   VLC: "VCL"
+  DevExpress Reporting: "DevExpress Reports"

@@ -1,0 +1,10 @@
+extends: substitution
+message: '%s'
+level: warning
+ignorecase: true
+swap:
+  the\s+[\w-]+\s+mode: "Do not use 'the' with 'mode'."
+  'regardless[ \t]+of[ \t]+(?:the|an?)[ \t]+(?:[\w-]+[ \t]+)*format': "When referring to format in general, omit the article after 'regardless of'. Keep it if a specific format is intended."
+  '(?:the|an?)[ \t]+(?:[\w-]+[ \t]+)*layout': "Omit the article with 'layout', for example: 'Review component UI layout'."
+  '(?:the|an?)[ \t]+column[ \t]+width': "When referring to column width in general, omit the article."
+  
