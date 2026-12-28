@@ -1,29 +1,23 @@
 name: Release
 
 on:
-  push:
-    tags: ['v*.*.*']
+  workflow_dispatch:
+
+concurrency: release
 
 permissions:
   contents: read
   packages: read
 
 jobs:
-  test:
-    uses: ./.github/workflows/ci.yml
-
-  publish:
-    needs: test
+  check:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      packages: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: lts/*
           registry-url: https://npm.pkg.github.com
@@ -33,18 +27,50 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Check the tag
+      - name: Check the release
         run: npx --no vale-style-package-publisher check-release
+
+  test:
+    needs: check
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: [check, test]
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+      packages: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: lts/*
+          registry-url: https://npm.pkg.github.com
+          scope: '@devexpress'
+
+      - run: npm ci --ignore-scripts
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - run: npm publish --tag ${{ contains(github.ref_name, '-') && 'next' || 'latest' }}
+      - name: Check the release again
+        id: check
+        run: npx --no vale-style-package-publisher check-release
+
+      - run: npm run build
+
+      - run: npm publish --ignore-scripts --tag "$DIST_TAG"
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DIST_TAG: ${{ steps.check.outputs.dist-tag }}
 
       - name: Create the GitHub release
         run: >-
-          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
-          ${{ contains(github.ref_name, '-') && '--prerelease' || '' }}
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
+          ${{ steps.check.outputs.dist-tag == 'next' && '--prerelease' || '' }}
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.check.outputs.version }}

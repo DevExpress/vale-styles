@@ -1,6 +1,6 @@
 {
   "name": "@devexpress/vale-styles",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Vale styles that implement the DevExpress Writing Style Guide",
   "keywords": [
     "vale",
@@ -32,7 +32,7 @@
     }
   },
   "devDependencies": {
-    "@devexpress/vale-style-package-publisher": "1.0.2",
+    "@devexpress/vale-style-package-publisher": "2.0.0",
     "@vvago/vale": "3.25.1"
   },
   "overrides": {
@@ -42,6 +42,7 @@
     "@vvago/vale": true
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "@devexpress:registry": "https://registry.npmjs.org/",
+    "access": "public"
   }
 }
